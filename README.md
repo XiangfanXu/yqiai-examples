@@ -1,19 +1,27 @@
 # YQI AI Examples
 
-Official integration examples for [YQI AI](https://api.yqiai.ai?utm_source=github) — one API key, 64 models (Claude, GPT, Gemini, DeepSeek and more), OpenAI- and Anthropic-compatible endpoints.
+**One API key, 62 models, copy-paste examples** — Claude Code, Cursor, Cline and SDK setups for [YQI AI](https://api.yqiai.ai?utm_source=github&utm_medium=readme&utm_campaign=examples), pay per token from ×0.67 of official list prices.
 
-> Maintained by the YQI AI team (Lionlink Technology Limited). This is the official examples repo, not a third-party listing.
+![YQI AI Examples](assets/hero.png)
 
-## Why
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/XiangfanXu/yqiai-examples?style=social)](https://github.com/XiangfanXu/yqiai-examples/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/XiangfanXu/yqiai-examples)](https://github.com/XiangfanXu/yqiai-examples/commits)
 
-- **64 models, one key** — switch models by changing the `model` string, no new accounts.
-- **One Base URL** — `https://api.yqiai.ai/v1` (OpenAI-compatible) and Anthropic-compatible endpoint for Claude Code.
-- **Pay per token from ×0.67** of official list prices. Compare before you commit: [AI API Cost Calculator](https://ai-api-cost-calc.pages.dev/)
-- **Start small** — top up from ¥10, unused balance refundable, packages from ¥99 with no auto-renewal.
-- **$10 trial credit** — join QQ group **1036990067** to claim.
-- **Overseas users only** — service is offered to users outside mainland China.
+> Maintained by the YQI AI team (Lionlink Technology Limited). Official examples repo.
+> **Overseas users only** — service is offered to users outside mainland China.
 
-Sign up: https://api.yqiai.ai?utm_source=github
+## ⚡ Quick Start (60 seconds)
+
+```bash
+export YQIAI_API_KEY=your-key-here   # from https://api.yqiai.ai
+curl https://api.yqiai.ai/v1/chat/completions \
+  -H "Authorization: Bearer $YQIAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"<model-id-from-console>","messages":[{"role":"user","content":"Say hi in one word."}]}'
+```
+
+Use the exact model IDs shown in the console after sign-up. Top up from ¥10, unused balance refundable. Join QQ group **1036990067** for $10 trial credit.
 
 ## Examples
 
@@ -27,24 +35,32 @@ Sign up: https://api.yqiai.ai?utm_source=github
 
 All examples read the key from the `YQIAI_API_KEY` environment variable. Never commit a real key.
 
-```bash
-export YQIAI_API_KEY="sk-your-key-here"
-```
+## Why YQI AI
 
-## Quick check (curl)
+- **62 models, one key** — Claude, GPT, Gemini, DeepSeek and more; switch by changing the `model` string
+- **One Base URL** — `https://api.yqiai.ai/v1` (OpenAI-compatible) + Anthropic-compatible endpoint for Claude Code
+- **Pay per token from ×0.67** of official list prices — compare first: [AI API Cost Calculator](https://ai-api-cost-calc.pages.dev/)
+- **Start small** — ¥10 minimum top-up, unused balance refundable, packages from ¥99, no auto-renewal
+- **$10 trial credit** via QQ group **1036990067**
 
-```bash
-curl https://api.yqiai.ai/v1/chat/completions \
-  -H "Authorization: Bearer $YQIAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"Say hi in one word."}]}'
-```
+Sign up: https://api.yqiai.ai?utm_source=github&utm_medium=readme&utm_campaign=examples
 
-Model names: use the exact IDs shown in the console after sign-up.
+## FAQ
+
+**Is this official?** Yes — maintained by the YQI AI team (Lionlink Technology Limited, Hong Kong).
+**Which endpoint for Claude Code?** Anthropic-compatible endpoint, see [`claude-code/`](claude-code/). Note: Anthropic Base URL without `/v1`, OpenAI-compatible with `/v1`.
+**How is pricing calculated?** Official list price × multiplier (from ×0.67), per token. Estimate your bill with the [calculator](https://ai-api-cost-calc.pages.dev/) before topping up.
+**Can I get a refund?** Unused balance is refundable.
+**Who can use it?** Users outside mainland China only.
 
 ## 繁體中文
 
-YQI AI 官方範例庫：一個 Key 用 64 個模型（Claude / GPT / Gemini / DeepSeek 等），Base URL `https://api.yqiai.ai/v1`，同時支援 OpenAI 與 Anthropic 相容格式。按 token 計費、×0.67 起，¥10 起儲值、未用餘額可退，套餐 ¥99 起不自動續費。加入 QQ 群 **1036990067** 領 $10 試用額度。服務僅限中國大陸以外地區用戶。先算成本再決定：[AI API 成本計算器](https://ai-api-cost-calc.pages.dev/)。註冊：https://api.yqiai.ai?utm_source=github
+YQI AI 官方範例庫：一個 Key 用 62 個模型（Claude / GPT / Gemini / DeepSeek 等），Base URL `https://api.yqiai.ai/v1`，同時支援 OpenAI 與 Anthropic 相容格式。按 token 計費、×0.67 起，¥10 起儲值、未用餘額可退，套餐 ¥99 起不自動續費。加入 QQ 群 **1036990067** 領 $10 試用額度。服務僅限中國大陸以外地區用戶。先算成本再決定：[AI API 成本計算器](https://ai-api-cost-calc.pages.dev/)。註冊：https://api.yqiai.ai?utm_source=github&utm_medium=readme&utm_campaign=examples
+
+## Related
+
+- [mcp-model-prices](https://github.com/XiangfanXu/mcp-model-prices) — official model prices inside Claude Code / Cursor
+- [yqiai-skills](https://github.com/XiangfanXu/yqiai-skills) — self-media skills for AI agents
 
 ## License
 
